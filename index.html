@@ -98,26 +98,89 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js");
 }
 </script>
+
+
 <script>
 async function searchOnlineMusic() {
   const query = document.getElementById("onlineSearch").value.trim();
+  const results = document.getElementById("onlineResults");
 
-  if (!query) return;
+  if (!query) {
+    results.textContent = "Please enter a song name.";
+    return;
+  }
 
-  const url = "https://itunes.apple.com/search?term="
-    + encodeURIComponent(query)
-    + "&entity=song&limit=20";
+  results.textContent = "Searching songs...";
 
   try {
+    const url = "https://itunes.apple.com/search?term="
+      + encodeURIComponent(query)
+      + "&entity=song&country=in&limit=20";
+
     const response = await fetch(url);
+    if (!response.ok) throw new Error("Search failed");
+
     const data = await response.json();
-    console.log(data.results);
-    alert("Online songs found: " + data.resultCount);
+    results.innerHTML = "";
+
+    if (!data.results.length) {
+      results.textContent = "No songs found.";
+      return;
+    }
+
+    data.results.forEach(song => {
+      const card = document.createElement("div");
+      card.className = "song";
+
+      const cover = document.createElement("img");
+      cover.src = song.artworkUrl100 || "";
+      cover.width = 90;
+      cover.style.borderRadius = "10px";
+
+      const title = document.createElement("h3");
+      title.textContent = song.trackName;
+
+      const artist = document.createElement("p");
+      artist.textContent = "Singer: " + song.artistName;
+
+      const album = document.createElement("p");
+      album.textContent = "Album: " + (song.collectionName || "Unknown");
+
+      card.append(cover, title, artist, album);
+
+      if (song.previewUrl) {
+        const play = document.createElement("button");
+        play.textContent = "▶ Play Preview";
+
+        play.onclick = async () => {
+          let player = document.getElementById("onlineAudio");
+
+          if (!player) {
+            player = document.createElement("audio");
+            player.id = "onlineAudio";
+            player.controls = true;
+            player.style.width = "100%";
+            results.prepend(player);
+          }
+
+          player.src = song.previewUrl;
+          try {
+            await player.play();
+          } catch {
+            alert("Preview play nahi ho paya.");
+          }
+        };
+
+        card.appendChild(play);
+      }
+
+      results.appendChild(card);
+    });
+
   } catch (error) {
-    alert("Internet connection ya search mein problem hai.");
+    results.textContent = "Internet ya search mein problem hai.";
   }
 }
 </script>
 </body>
 </html>
-
