@@ -3,184 +3,264 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101014">
 <title>MUSICO</title>
+<link rel="manifest" href="manifest.json">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101014;color:white;font-family:Arial,sans-serif;padding:22px}
-h1{color:#b68cff;font-size:34px;margin-bottom:5px}
-p{color:#aaa}
-button{background:#a875ff;color:white;border:0;border-radius:12px;padding:13px 18px;font-weight:bold}
-input{width:100%;padding:13px;border-radius:12px;border:1px solid #444;background:#202027;color:white;margin:15px 0}
-.song{background:#202027;padding:15px;border-radius:14px;margin:10px 0}
-.song button{padding:9px 13px}
-#player{background:#292036;padding:18px;border-radius:18px;margin-top:25px}
-audio{width:100%;margin-top:12px}
+:root{--bg:#101014;--panel:#202027;--purple:#a875ff;--muted:#aaa}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif;padding-bottom:150px}
+header{padding:20px 18px 4px}
+h1{margin:0;color:#c39aff;font-size:31px}
+header p,.muted,.small{color:var(--muted)}
+.screen{display:none;padding:14px 18px}
+.screen.active{display:block}
+h2{margin:10px 0 16px}
+h3{margin-top:24px}
+button{border:0;border-radius:12px;padding:11px 14px;background:var(--purple);color:white;font-weight:bold;margin:4px;cursor:pointer}
+button:disabled{opacity:.45}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid #444;background:#202027;color:white;margin:10px 0}
+.card,.song,.playlist{background:var(--panel);border-radius:15px;padding:13px;margin:10px 0}
+.song{display:flex;align-items:center;gap:11px}
+.cover{width:58px;height:58px;object-fit:cover;border-radius:10px;background:#332941;flex-shrink:0}
+.songInfo{flex:1;min-width:100px}
+.songInfo strong{display:block}
+.songInfo small{display:block;color:var(--muted);margin-top:5px}
+.actions{display:flex;flex-wrap:wrap;align-items:center}
+.actions button{padding:9px 11px;font-size:12px}
+.playlist{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.playlist button{margin:2px}
+.bottom{position:fixed;z-index:15;bottom:0;left:0;width:100%;display:flex;justify-content:space-around;background:#1b1b22;border-top:1px solid #333;padding:8px 2px calc(8px + env(safe-area-inset-bottom))}
+.bottom button{background:transparent;color:#aaa;font-size:12px;margin:0;padding:7px 12px}
+.bottom button.active{color:#c39aff}
+#miniPlayer{display:none;position:fixed;z-index:16;bottom:67px;left:9px;right:9px;background:#30263d;border-radius:13px;padding:10px 13px;align-items:center;justify-content:space-between;gap:10px}
+#miniPlayer.show{display:flex}
+#miniText{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nowPlaying{display:none;position:fixed;z-index:30;inset:0;background:#15121c;padding:18px 22px calc(25px + env(safe-area-inset-bottom));overflow-y:auto;text-align:center}
+#nowPlaying.show{display:block}
+#bigCover{width:min(74vw,330px);height:min(74vw,330px);object-fit:cover;border-radius:22px;margin:30px auto 18px;background:#332941}
+#progress{accent-color:var(--purple);padding:0}
+.time{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.controls{display:flex;justify-content:center;align-items:center;gap:4px;margin:22px 0;flex-wrap:wrap}
+.controls button{border-radius:50%;font-size:18px;padding:12px}
+.controls .main{font-size:24px;padding:15px 19px}
+.empty{color:var(--muted);font-size:13px}
+#playlistArea{display:none}
+.hidden{display:none!important}
 </style>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#101014">
-  
 </head>
 <body>
-<h1>♫ MUSICO</h1>
-<p>Your music. Your world.</p>
-<h2>🌐 Online Music</h2>
+<header><h1>♫ MUSICO</h1><p class="muted">Your music. Your world.</p></header>
 
-<input
-  type="text"
-  id="onlineSearch"
-  placeholder="Search online songs..."
->
+<section id="home" class="screen active">
+<h2>Welcome to MUSICO 🎵</h2>
+<div class="card">
+  <h3 style="margin-top:4px">Your music, your way</h3>
+  <p class="muted">Play music from your phone or find song previews online.</p>
+  <button onclick="showScreen('search')">Search Music</button>
+  <button onclick="showScreen('library')">Open Library</button>
+</div>
+<h3>Your Playlists</h3>
+<button onclick="createPlaylist()">＋ Create Playlist</button>
+<div id="homePlaylists"></div>
+<h3>Recently Played</h3>
+<div id="recentSongs"><p class="empty">No songs played yet.</p></div>
+</section>
 
-<button onclick="searchOnlineMusic()">
-  Search Online
-</button>
-
+<section id="search" class="screen">
+<h2>Search Music 🔎</h2>
+<input id="onlineSearch" placeholder="Search Hindi, Bollywood songs..." autocomplete="off">
+<button onclick="searchOnlineMusic()">Search Online</button>
+<p class="small">Online results usually provide short previews, not full songs. Availability depends on the track.</p>
 <div id="onlineResults"></div>
-<input type="text" id="search" placeholder="Search your songs...">
+</section>
 
-<button onclick="document.getElementById('files').click()">＋ Add Songs</button>
+<section id="library" class="screen">
+<h2>Your Library 🎶</h2>
+<button onclick="createPlaylist()">＋ Add Playlist</button>
+<button onclick="addLocalSongs()">＋ Add Songs From Phone</button>
+<div id="allPlaylists"></div>
+<div id="playlistArea">
+  <h3 id="playlistTitle"></h3>
+  <button onclick="addLocalSongs()">＋ Add Local Songs</button>
+  <button onclick="closePlaylist()">Back</button>
+  <div id="playlistSongs"></div>
+</div>
+</section>
+
 <input type="file" id="files" accept="audio/*" multiple hidden>
+<div id="miniPlayer" onclick="showPlayer()"><span id="miniText">Choose a song 🎵</span><button onclick="event.stopPropagation();togglePlay()" id="miniPlay">▶</button></div>
 
-<h2>Your Library</h2>
-<div id="library"><p>No songs added yet.</p></div>
-
-<div id="player">
-<h3 id="songTitle">Choose a song 🎵</h3>
-<audio id="audio" controls></audio>
+<div id="nowPlaying">
+<button onclick="hidePlayer()" style="float:left">← Back</button>
+<div style="clear:both"></div>
+<p class="small">NOW PLAYING</p>
+<img id="bigCover" alt="Album cover" src="">
+<h2 id="songTitle">Choose a song 🎵</h2>
+<p id="artistName" class="muted">MUSICO</p>
+<audio id="audio"></audio>
+<input type="range" id="progress" min="0" max="100" value="0">
+<div class="time"><span id="currentTime">0:00</span><span id="duration">0:00</span></div>
+<div class="controls">
+<button id="shuffleBtn" onclick="toggleShuffle()">🔀</button>
+<button onclick="previousSong()">⏮</button>
+<button class="main" id="playBtn" onclick="togglePlay()">▶</button>
+<button onclick="nextSong()">⏭</button>
+<button id="repeatBtn" onclick="toggleRepeat()">🔁</button>
+</div>
+<p class="small">MUSICO PLAYER</p>
 </div>
 
+<nav class="bottom">
+<button class="active" onclick="showScreen('home',this)">⌂<br>Home</button>
+<button onclick="showScreen('search',this)">⌕<br>Search</button>
+<button onclick="showScreen('library',this)">♫<br>Library</button>
+</nav>
+
 <script>
-let songs=[];
-let current=-1;
-const files=document.getElementById('files');
-const audio=document.getElementById('audio');
+const $ = id => document.getElementById(id);
+const audio = $('audio');
+let playlists = [];
+let activePlaylistId = null;
+let queue = [];
+let currentIndex = -1;
+let recent = [];
+let shuffle = false;
+let repeat = false;
+let currentSong = null;
+const DB_NAME = 'MUSICO_DB';
+const STORE = 'audioFiles';
 
-files.onchange=function(){
- for(const file of files.files){
-  songs.push({name:file.name,url:URL.createObjectURL(file)});
- }
- showSongs();
-};
+function makeId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function coverFallback(){return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="100%" height="100%" fill="#332941"/><text x="50%" y="55%" font-size="100" text-anchor="middle" fill="#c39aff">♫</text></svg>')}
+function loadPlaylists(){try{playlists=JSON.parse(localStorage.getItem('musico_playlists')||'[]')}catch(e){playlists=[]}}
+function savePlaylists(){localStorage.setItem('musico_playlists',JSON.stringify(playlists))}
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'id'});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function saveAudio(id,file){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put({id,blob:file,name:file.name,type:file.type});tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)})}
+async function getAudio(id){const db=await openDB();return new Promise((resolve,reject)=>{const req=db.transaction(STORE).objectStore(STORE).get(id);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function deleteAudio(id){const db=await openDB();return new Promise(resolve=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(id);tx.oncomplete=resolve;tx.onerror=resolve})}
 
-function showSongs(){
- const library=document.getElementById('library');
- library.innerHTML='';
- songs.forEach((song,i)=>{
-  const div=document.createElement('div');
-  div.className='song';
-  const name=document.createElement('span');
-  name.textContent='🎵 '+song.name+' ';
-  const play=document.createElement('button');
-  play.textContent='Play';
-  play.onclick=()=>playSong(i);
-  div.append(name,play);
-  library.appendChild(div);
+function showScreen(name,btn){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ $(name).classList.add('active');
+ document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ else {const i={home:0,search:1,library:2}[name];document.querySelectorAll('.bottom button')[i].classList.add('active')}
+ if(name==='home'||name==='library')renderPlaylists();
+}
+function createPlaylist(){
+ const name=prompt('Playlist ka naam likho:');
+ if(!name||!name.trim())return;
+ playlists.push({id:makeId(),name:name.trim(),songs:[]});savePlaylists();renderPlaylists();
+}
+function renderPlaylists(){
+ const home=$('homePlaylists'),all=$('allPlaylists');
+ home.innerHTML='';all.innerHTML='';
+ if(!playlists.length){home.innerHTML='<p class="empty">Abhi koi playlist nahi hai.</p>';all.innerHTML='<p class="empty">Create your first playlist.</p>';return}
+ playlists.forEach(p=>{
+  const a=document.createElement('div');a.className='playlist';
+  const label=document.createElement('span');label.textContent='♫ '+p.name+' ('+p.songs.length+')';label.style.flex='1';
+  const open=document.createElement('button');open.textContent='Open';open.onclick=()=>openPlaylist(p.id);
+  a.append(label,open);home.appendChild(a);
+  const b=a.cloneNode(false);
+  const label2=label.cloneNode(true);const open2=document.createElement('button');open2.textContent='Open';open2.onclick=()=>openPlaylist(p.id);
+  const rename=document.createElement('button');rename.textContent='Rename';rename.onclick=()=>renamePlaylist(p.id);
+  const del=document.createElement('button');del.textContent='Delete';del.onclick=()=>removePlaylist(p.id);
+  b.append(label2,open2,rename,del);all.appendChild(b);
  });
 }
-
-function playSong(i){
- current=i;
- audio.src=songs[i].url;
- document.getElementById('songTitle').textContent=songs[i].name;
- audio.play();
+function renamePlaylist(id){const p=playlists.find(x=>x.id===id);if(!p)return;const n=prompt('New playlist name:',p.name);if(n&&n.trim()){p.name=n.trim();savePlaylists();renderPlaylists();if(activePlaylistId===id)$('playlistTitle').textContent=p.name}}
+async function removePlaylist(id){const p=playlists.find(x=>x.id===id);if(!p||!confirm('Delete playlist "'+p.name+'"?'))return;playlists=playlists.filter(x=>x.id!==id);savePlaylists();if(activePlaylistId===id)closePlaylist();renderPlaylists()}
+function openPlaylist(id){activePlaylistId=id;const p=playlists.find(x=>x.id===id);if(!p)return;$('playlistArea').style.display='block';$('playlistTitle').textContent=p.name;renderPlaylistSongs();showScreen('library')}
+function closePlaylist(){activePlaylistId=null;$('playlistArea').style.display='none'}
+function addLocalSongs(){if(!playlists.length){alert('Pehle ek playlist banao.');return}if(!activePlaylistId){activePlaylistId=playlists[0].id} $('files').click()}
+$('files').addEventListener('change',async e=>{
+ const files=[...e.target.files];const p=playlists.find(x=>x.id===activePlaylistId);
+ if(!p){alert('Playlist select karo.');e.target.value='';return}
+ for(const file of files){const id=makeId();try{await saveAudio(id,file);p.songs.push({id,name:file.name,artist:'On your phone',type:'local',cover:coverFallback()})}catch(err){alert('Song save nahi ho paya. Phone storage check karo.')}} 
+ savePlaylists();renderPlaylists();renderPlaylistSongs();e.target.value='';
+});
+function renderPlaylistSongs(){
+ const p=playlists.find(x=>x.id===activePlaylistId);const box=$('playlistSongs');box.innerHTML='';
+ if(!p||!p.songs.length){box.innerHTML='<p class="empty">Is playlist mein abhi songs nahi hain.</p>';return}
+ p.songs.forEach((s,i)=>box.appendChild(songCard(s,()=>playPlaylistSong(i),[{text:'▶ Play',fn:()=>playPlaylistSong(i)},{text:'Remove',fn:()=>removeSongFromPlaylist(s.id)}])));
 }
-
-document.getElementById('search').oninput=function(){
- const q=this.value.toLowerCase();
- document.querySelectorAll('.song').forEach((item,i)=>{
-  item.style.display=songs[i].name.toLowerCase().includes(q)?'flex':'none';
- });
-};
-</script>
-  
-<script>
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js");
+function removeSongFromPlaylist(id){const p=playlists.find(x=>x.id===activePlaylistId);if(!p)return;p.songs=p.songs.filter(s=>s.id!==id);savePlaylists();renderPlaylistSongs();renderPlaylists()}
+function songCard(song,playFn,buttons=[]){
+ const card=document.createElement('div');card.className='song';
+ const img=document.createElement('img');img.className='cover';img.src=song.cover||coverFallback();
+ const info=document.createElement('div');info.className='songInfo';
+ const title=document.createElement('strong');title.textContent=song.name||song.trackName||'Unknown song';
+ const artist=document.createElement('small');artist.textContent=song.artist||song.artistName||'Unknown artist';info.append(title,artist);
+ const actions=document.createElement('div');actions.className='actions';
+ buttons.forEach(b=>{const btn=document.createElement('button');btn.textContent=b.text;btn.onclick=b.fn;actions.appendChild(btn)});
+ card.append(img,info,actions);card.onclick=e=>{if(e.target.tagName!=='BUTTON')playFn()};return card;
 }
-</script>
-
-
-<script>
-async function searchOnlineMusic() {
-  const query = document.getElementById("onlineSearch").value.trim();
-  const results = document.getElementById("onlineResults");
-
-  if (!query) {
-    results.textContent = "Please enter a song name.";
-    return;
-  }
-
-  results.textContent = "Searching songs...";
-
-  try {
-    const url = "https://itunes.apple.com/search?term="
-      + encodeURIComponent(query)
-      + "&entity=song&country=in&limit=20";
-
-    const response = await fetch(url);
-    if (!response.ok) throw new Error("Search failed");
-
-    const data = await response.json();
-    results.innerHTML = "";
-
-    if (!data.results.length) {
-      results.textContent = "No songs found.";
-      return;
-    }
-
-    data.results.forEach(song => {
-      const card = document.createElement("div");
-      card.className = "song";
-
-      const cover = document.createElement("img");
-      cover.src = song.artworkUrl100 || "";
-      cover.width = 90;
-      cover.style.borderRadius = "10px";
-
-      const title = document.createElement("h3");
-      title.textContent = song.trackName;
-
-      const artist = document.createElement("p");
-      artist.textContent = "Singer: " + song.artistName;
-
-      const album = document.createElement("p");
-      album.textContent = "Album: " + (song.collectionName || "Unknown");
-
-      card.append(cover, title, artist, album);
-
-      if (song.previewUrl) {
-        const play = document.createElement("button");
-        play.textContent = "▶ Play Preview";
-
-        play.onclick = async () => {
-          let player = document.getElementById("onlineAudio");
-
-          if (!player) {
-            player = document.createElement("audio");
-            player.id = "onlineAudio";
-            player.controls = true;
-            player.style.width = "100%";
-            results.prepend(player);
-          }
-
-          player.src = song.previewUrl;
-          try {
-            await player.play();
-          } catch {
-            alert("Preview play nahi ho paya.");
-          }
-        };
-
-        card.appendChild(play);
-      }
-
-      results.appendChild(card);
-    });
-
-  } catch (error) {
-    results.textContent = "Internet ya search mein problem hai.";
-  }
+async function playPlaylistSong(index){
+ const p=playlists.find(x=>x.id===activePlaylistId);if(!p)return;
+ queue=p.songs.map(s=>({...s,playlistId:p.id}));currentIndex=index;await playCurrent();
 }
+async function playCurrent(){
+ const song=queue[currentIndex];if(!song)return;
+ currentSong=song;
+ if(song.type==='local'){
+  const saved=await getAudio(song.id);if(!saved){alert('Audio file nahi mil rahi.');return}
+  if(audio.src.startsWith('blob:'))URL.revokeObjectURL(audio.src);
+  audio.src=URL.createObjectURL(saved.blob);
+ }else{audio.src=song.previewUrl||''}
+ $('songTitle').textContent=song.name||song.trackName||'Unknown song';
+ $('artistName').textContent=song.artist||song.artistName||'';
+ $('miniText').textContent=($('songTitle').textContent)+' — '+$('artistName').textContent;
+ $('bigCover').src=song.cover||song.artworkUrl100||coverFallback();
+ $('miniPlayer').classList.add('show');
+ $('nowPlaying').classList.add('show');
+ try{await audio.play();updatePlayButtons()}catch(e){updatePlayButtons();alert('Playback start nahi hua. Dobara Play dabao.')}
+ recent.unshift({...song});recent=recent.slice(0,8);renderRecent();
+}
+function updatePlayButtons(){const playing=!audio.paused;$('playBtn').textContent=playing?'❚❚':'▶';$('miniPlay').textContent=playing?'❚❚':'▶'}
+function togglePlay(){if(!audio.src)return;if(audio.paused)audio.play().catch(()=>{});else audio.pause();updatePlayButtons()}
+function nextSong(){if(!queue.length)return;if(shuffle&&queue.length>1){let n=currentIndex;while(n===currentIndex)n=Math.floor(Math.random()*queue.length);currentIndex=n}else currentIndex=(currentIndex+1)%queue.length;playCurrent()}
+function previousSong(){if(!queue.length)return;if(audio.currentTime>3){audio.currentTime=0;return}currentIndex=(currentIndex-1+queue.length)%queue.length;playCurrent()}
+function toggleShuffle(){shuffle=!shuffle;$('shuffleBtn').style.color=shuffle?'#c39aff':'white'}
+function toggleRepeat(){repeat=!repeat;$('repeatBtn').style.color=repeat?'#c39aff':'white'}
+function showPlayer(){if(currentSong)$('nowPlaying').classList.add('show')}
+function hidePlayer(){$('nowPlaying').classList.remove('show')}
+function formatTime(t){if(!Number.isFinite(t))return'0:00';return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+audio.addEventListener('timeupdate',()=>{if(audio.duration){$('progress').value=audio.currentTime/audio.duration*100;$('currentTime').textContent=formatTime(audio.currentTime);$('duration').textContent=formatTime(audio.duration)}});
+$('progress').addEventListener('input',()=>{if(audio.duration)audio.currentTime=$('progress').value/100*audio.duration});
+audio.addEventListener('play',updatePlayButtons);audio.addEventListener('pause',updatePlayButtons);
+audio.addEventListener('ended',()=>{if(repeat){audio.currentTime=0;audio.play()}else nextSong()});
+function renderRecent(){const box=$('recentSongs');box.innerHTML='';if(!recent.length){box.innerHTML='<p class="empty">No songs played yet.</p>';return}recent.forEach(s=>box.appendChild(songCard(s,()=>{queue=[s];currentIndex=0;playCurrent()},[{text:'▶ Play',fn:()=>{queue=[s];currentIndex=0;playCurrent()}}])))}
+
+async function searchOnlineMusic(){
+ const q=$('onlineSearch').value.trim();const box=$('onlineResults');if(!q){box.innerHTML='<p class="empty">Song ya artist ka naam likho.</p>';return}
+ box.innerHTML='<p class="empty">Searching...</p>';
+ try{
+  const url='https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&entity=song&country=in&limit=25';
+  const res=await fetch(url);if(!res.ok)throw new Error('Network error');
+  const data=await res.json();box.innerHTML='';
+  if(!data.results||!data.results.length){box.innerHTML='<p class="empty">Koi result nahi mila.</p>';return}
+  data.results.forEach(track=>{
+   const s={id:String(track.trackId),name:track.trackName,artist:track.artistName,cover:track.artworkUrl100,previewUrl:track.previewUrl,type:'online'};
+   const card=songCard(s,()=>playOnlineSong(s),[]);
+   const actions=document.createElement('div');actions.className='actions';
+   const play=document.createElement('button');play.textContent=s.previewUrl?'▶ Play Preview':'No Preview';play.disabled=!s.previewUrl;play.onclick=()=>playOnlineSong(s);
+   const add=document.createElement('button');add.textContent='＋ Add to Playlist';add.onclick=()=>addOnlineToPlaylist(s);
+   actions.append(play,add);card.appendChild(actions);box.appendChild(card);
+  });
+ }catch(e){box.innerHTML='<p class="empty">Internet ya search mein problem hai. Connection check karke dobara try karo.</p>'}
+}
+function playOnlineSong(song){if(!song.previewUrl){alert('Is song ka preview available nahi hai.');return}queue=[song];currentIndex=0;playCurrent()}
+function addOnlineToPlaylist(song){
+ if(!playlists.length){alert('Pehle Library mein playlist banao.');return}
+ const names=playlists.map((p,i)=>(i+1)+'. '+p.name).join('\n');
+ const choice=prompt('Kis playlist mein add karna hai? Number likho:\n'+names,'1');
+ const p=playlists[Number(choice)-1];if(!p)return;
+ if(!p.songs.some(s=>s.id===song.id&&s.type==='online'))p.songs.push({...song});
+ savePlaylists();renderPlaylists();if(activePlaylistId===p.id)renderPlaylistSongs();alert('Playlist mein add ho gaya!');
+}
+loadPlaylists();renderPlaylists();renderRecent();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 </script>
 </body>
 </html>
