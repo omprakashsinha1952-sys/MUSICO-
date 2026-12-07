@@ -258,7 +258,7 @@ input {
   <button onclick="showScreen('library',this)">Library</button>
 </nav>
 <script>
-const CLIENT_ID = "PASTE_YOUR_CLIENT_ID_HERE";
+const CLIENT_ID = "eaec79e8";
 
 const audio = document.getElementById("audio");
 
@@ -481,7 +481,8 @@ async function searchOnlineMusic() {
     return;
   }
 
-  if (CLIENT_ID === "eaec79e8") {
+  if (CLIENT_ID ===
+      "PASTE_YOUR_CLIENT_ID_HERE") {
     results.textContent = "Please add your Jamendo Client ID in the code.";
     return;
   }
@@ -495,7 +496,7 @@ async function searchOnlineMusic() {
       client_id: CLIENT_ID,
       format: "json",
       limit: "25",
-      namesearch: query,
+      search: query,
       audioformat: "mp32"
     });
 
