@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,15 +11,129 @@
 
 <style>
 *{box-sizing:border-box}
+
 :root{
-  --bg:#100b18;
-  --panel:#1d1528;
-  --panel2:#281d38;
+  --bg:#0b0712;
+  --panel:#181023;
+  --panel2:#251735;
   --purple:#a66aff;
-  --light:#c49aff;
-  --text:#fff;
+  --light:#d0aaff;
+  --text:#ffffff;
   --muted:#aaa0b8;
+  --accent:#8b45e8;
+  --glow:#a66aff55;
 }
+  body.light-theme{
+  --bg:#f5f2fa;
+  --panel:#ffffff;
+  --panel2:#eee7f7;
+  --purple:#7838c9;
+  --light:#6530a8;
+  --text:#21172b;
+  --muted:#756b80;
+  --accent:#8744d5;
+  --glow:#a66aff22;
+  }
+/* SPECIAL THEME */
+body.special-theme{
+  --bg:#071c2c;
+  --panel:#10344a;
+  --panel2:#174b63;
+  --purple:#00c6d7;
+  --light:#70eaff;
+  --text:#e8fbff;
+  --muted:#a5cbd5;
+  --accent:#087eaa;
+  --glow:#00d9ff44;
+}
+
+body.special-theme h1,
+body.special-theme h2,
+body.special-theme h3{
+  color:#ffd45c;
+}
+
+/* EVENT THEME - CHRISTMAS */
+body.event-theme{
+  --bg:#10251c;
+  --panel:#193d2b;
+  --panel2:#24543a;
+  --purple:#e34b4b;
+  --light:#ffb7a8;
+  --text:#fff8e8;
+  --muted:#c5d8c9;
+  --accent:#c52f3c;
+  --glow:#e34b4b44;
+}
+body.event-theme h1,
+body.event-theme h2,
+body.event-theme h3{
+  color:#ffd76a;
+}
+.event-preview{
+  background:linear-gradient(
+    135deg,
+    #193d2b,
+    #e34b4b,
+    #ffd76a
+  );
+}
+  /* DIWALI THEME PREVIEW */
+.diwali-preview{
+  background:linear-gradient(
+    135deg,
+    #281344,
+    #ff8c00,
+    #ffd45c
+  );
+}
+  /* EVENT THEME - DIWALI */
+body.diwali-theme{
+  --bg:#160b2b;
+  --panel:#281344;
+  --panel2:#3b1b55;
+  --purple:#ff9d24;
+  --light:#ffd36a;
+  --text:#fff5df;
+  --muted:#c9b8d9;
+  --accent:#ff8c00;
+  --glow:#ffb52e66;
+}
+
+body.diwali-theme h1,
+body.diwali-theme h2,
+body.diwali-theme h3{
+  color:#ffd45c;
+}
+ /* LANGUAGE SELECTOR */
+
+.language-options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin:12px 0;
+}
+
+.language-option{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:13px;
+  border:1px solid var(--glow);
+  border-radius:12px;
+  background:var(--panel);
+  color:var(--text);
+  font-size:14px;
+  cursor:pointer;
+}
+
+.language-option:active{
+  background:var(--panel2);
+}
+
+.language-check{
+  font-size:17px;
+  } 
 body{
   margin:0;
   background:var(--bg);
@@ -54,13 +167,38 @@ p{color:var(--muted);line-height:1.5}
   border-radius:16px;
   margin:12px 0;
 }
+
 .hero{
-  background:linear-gradient(135deg,#38205a,#171020);
-  border-radius:20px;
-  padding:22px;
-  margin-top:10px;
+  background:
+    radial-gradient(circle at top right,#a66aff55,transparent 45%),
+    linear-gradient(145deg,#382052,#1b1028 65%,#100b18);
+  border:1px solid #a66aff35;
+  border-radius:26px;
+  padding:26px 22px;
+  margin-top:14px;
+  box-shadow:0 12px 35px #0006,0 0 22px #a66aff18;
 }
-.hero h2{font-size:26px;margin:5px 0}
+
+.hero p:first-child{
+  color:#d0aaff;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:3px;
+}
+
+.hero h2{
+  font-size:30px;
+  line-height:1.2;
+  margin:12px 0;
+}
+
+.hero button{
+  margin-top:12px;
+  background:linear-gradient(135deg,#c49aff,#9148e8);
+  color:#180d25;
+  box-shadow:0 5px 18px #a66aff55;
+}
+  
 button{
   border:0;
   background:var(--purple);
@@ -330,47 +468,372 @@ input::placeholder,textarea::placeholder{color:#887d96}
 .recommendations p{
   font-size:13px;
 }
+#trendingMusic{
+  background:linear-gradient(135deg,#211630,#171020);
+  border:1px solid #a66aff35;
+  border-radius:18px;
+  padding:15px;
+  margin-top:10px;
+  box-shadow:0 5px 18px #0004;
+  }
+  /* MUSICO PROFILE CREATION */
 
+#profileSetupScreen input {
+  background: #181023;
+  color: white;
+  border: 1px solid #49345f;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+#profileSetupScreen label {
+  display: block;
+  margin-top: 12px;
+  color: #d0aaff;
+}
+
+.gender-option {
+  padding: 10px 13px;
+  border: 1px solid #49345f;
+  border-radius: 10px;
+  background: #181023;
+  color: white;
+}
+
+.avatar-option {
+  position: relative;
+  padding: 3px;
+  border: 2px solid #49345f;
+  border-radius: 12px;
+  background: #181023;
+  overflow: hidden;
+}
+
+.avatar-option img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  border-radius: 8px;
+}
+
+.avatar-option span {
+  display: block;
+  color: white;
+  padding: 4px;
+}
+
+.avatar-option.selected,
+.gender-option.selected {
+  border: 2px solid #c49aff;
+  background: #392052;
+}
+
+#profileSetupScreen button {
+  cursor: pointer;
+  }
 </style>
 </head>
 
 <body>
 
-<header>
+<div id="authScreen" style="
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+  text-align:center;
+">
+  <div style="width:100%;max-width:350px;">
+    <h1>♫ MUSICO</h1>
+    <p id="authMessage">Checking your account...</p>
+
+    <input
+      id="onlineEmail"
+      type="email"
+      placeholder="Enter your email"
+      autocomplete="email"
+      style="width:100%;box-sizing:border-box;margin:10px 0;padding:13px;"
+    >
+
+    <input
+      id="onlinePassword"
+      type="password"
+      placeholder="Enter password"
+      autocomplete="current-password"
+      style="width:100%;box-sizing:border-box;margin:10px 0;padding:13px;"
+    >
+
+    <button onclick="signUpWithFirebase()" style="width:100%;margin-top:10px;">
+      Create Account
+    </button>
+
+    <button onclick="loginWithFirebase()" style="width:100%;margin-top:10px;">
+      Log In
+    </button>
+
+    <button onclick="signInWithGoogle()" style="width:100%;margin-top:10px;">
+      Continue with Google
+    </button>
+
+    <p id="onlineAccountStatus"></p>
+  </div>
+</div>
+
+<!-- MUSICO PROFILE CREATION -->
+<div id="profileSetupScreen" class="hidden" style="
+  min-height:100vh;
+  padding:22px 15px;
+  box-sizing:border-box;
+  background:#0b0712;
+  color:white;
+">
+  <div style="max-width:500px;margin:auto;">
+
+    <h1 style="text-align:center;color:#c49aff;">
+      ♫ MUSICO
+    </h1>
+    <h2>Create Your Profile</h2>
+    <p>Join the MUSICO family!</p>
+
+    <label>Username</label>
+    <input id="profileUsername" type="text"
+      placeholder="Enter a username"
+      maxlength="20"
+      style="width:100%;padding:13px;box-sizing:border-box;margin:8px 0 18px;">
+
+    <label>Age</label>
+    <input id="profileAge" type="number"
+      placeholder="Enter your age"
+      min="1" max="120"
+      style="width:100%;padding:13px;box-sizing:border-box;margin:8px 0 18px;">
+
+    <h3>Gender (Optional)</h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" onclick="selectGender('Male')" class="gender-option">🚹 Male</button>
+      <button type="button" onclick="selectGender('Female')" class="gender-option">🚺 Female</button>
+      <button type="button" onclick="selectGender('Prefer not to say')" class="gender-option">Prefer not to say</button>
+    </div>
+
+    <h3>Choose Your Avatar</h3>
+    <div id="avatarGrid" style="
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:10px;
+    ">
+
+      <button type="button" class="avatar-option" onclick="selectAvatar(1)">
+        <img src="avatars/avatar_01_cat.jpg">
+        <span>1</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(2)">
+        <img src="avatars/avatar_02_dog.jpg">
+        <span>2</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(3)">
+        <img src="avatars/avatar_03_panda.jpg">
+        <span>3</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(4)">
+        <img src="avatars/avatar_04_anime_cat.jpg">
+        <span>4</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(5)">
+        <img src="avatars/avatar_05_anime_gamer_boy.jpg">
+        <span>5</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(6)">
+        <img src="avatars/avatar_06_anime_girl_1.jpg">
+        <span>6</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(7)">
+        <img src="avatars/avatar_07_anime_boy_2.jpg">
+        <span>7</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(8)">
+        <img src="avatars/avatar_08_anime_girl_2.jpg">
+        <span>8</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(9)">
+        <img src="avatars/avatar_09_blue_sports_car.jpg">
+        <span>9</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(10)">
+        <img src="avatars/avatar_10_red_sports_car.jpg">
+        <span>10</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(11)">
+        <img src="avatars/avatar_11_black_supercar.jpg">
+        <span>11</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(12)">
+        <img src="avatars/avatar_12_sport_bike.jpg">
+        <span>12</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(13)">
+        <img src="avatars/avatar_13_block_game_hero.jpg">
+        <span>13</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(14)">
+        <img src="avatars/avatar_14_battle_game_hero.jpg">
+        <span>14</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(15)">
+        <img src="avatars/avatar_15_purple_gaming_hero.jpg">
+        <span>15</span>
+      </button>
+      <button type="button" class="avatar-option" onclick="selectAvatar(16)">
+        <img src="avatars/avatar_16_cute_hoodie_avatar.jpg">
+        <span>16</span>
+      </button>
+
+    </div>
+
+    <h3>Or Add Your Own Picture</h3>
+
+    <button type="button" onclick="document.getElementById('galleryPhoto').click()">Choose from Gallery</button>
+
+    <input id="galleryPhoto" type="file" accept="image/*" hidden>
+
+    <button type="button" onclick="document.getElementById('cameraPhoto').click()">Open Camera</button>
+
+    <input id="cameraPhoto" type="file" accept="image/*" capture="user" hidden>
+
+    <button type="button" onclick="importGooglePhoto()">Import Google Profile Picture</button>
+
+    <p id="profileStatus"></p>
+
+    <button type="button" onclick="saveMUSICOProfile()"
+      style="width:100%;padding:15px;margin-top:20px;background:#a66aff;color:white;border:0;border-radius:12px;">
+      Create Account
+    </button>
+
+  </div>
+</div>
+<!-- END PROFILE CREATION -->
+
+<div id="appShell" class="hidden">
+
+<header class="top-header">
   <div class="logo">♫ <span>MUSICO</span> 2.0</div>
-  <div style="color:var(--muted);font-size:12px">Your music. Your world.</div>
+
+  <div class="header-actions">
+    <button onclick="go('notifications')" title="Notifications">🔔</button>
+    <button onclick="go('history')" title="History">🕘</button>
+  </div>
 </header>
 
 <!-- HOME -->
 <section id="home" class="page active">
-  <div class="hero">
-    <p>WELCOME TO MUSICO 2.0</p>
-    <h2>Your music.<br>Your world.</h2>
-    <p>Discover music from around the world.</p>
-    <button onclick="go('search')">Explore Music</button>
+
+  <h3>♫ Your Playlists</h3>
+  <div id="homePlaylists" class="empty">
+    Create your first playlist in Library.
   </div>
 
-  <h3>Recently Played</h3>
-  <div id="homeRecent" class="empty">Your recently played songs will appear here.</div>
+  <h3>🔥 Trending Music</h3>
+  <div id="trendingMusic" class="empty">
+    Loading trending music...
+  </div>
 
-  <h3>Your Playlists</h3>
-  <div id="homePlaylists" class="empty">Create your first playlist in Library.</div>
+  <h3>📻 Live Radio</h3>
+  <div id="radioStations" class="empty">
+    Loading radio stations...
+  </div>
+
 </section>
+  <!-- PLAYBACK SETTINGS -->
+<section id="playbackSettings" class="page">
+  <button class="secondary" onclick="go('settings')">
+    ← Back
+  </button>
+
+  <h2>🎧 Playback Settings</h2>
+
+  <div class="panel">
+  <h3>▶️ Autoplay</h3>
+  <p>Automatically start selected and next songs.</p>
+
+  <button
+    class="secondary"
+    id="autoplayToggle"
+    onclick="toggleAutoplay()">
+    Autoplay: ON
+  </button>
+  </div>
+
+  <div class="panel">
+    <h3>🔀 Shuffle & Repeat</h3>
+    <p>Playback controls</p>
+  </div>
+
+  <div class="panel">
+    <h3>🔊 Audio</h3>
+    <p>Sound preferences</p>
+  </div>
+</section>
+  <!-- PRIVACY SETTINGS -->
+<section id="privacySettings" class="page">
+
+  <button class="secondary" onclick="go('settings')">
+    ← Back
+  </button>
+
+  <h2>🔒 Privacy</h2>
+
+  <div class="panel">
+    <h3>🎧 Listening History</h3>
+    <p>Manage your recently played songs.</p>
+    <button class="secondary" onclick="clearRecent()">
+      Clear Listening History
+    </button>
+  </div>
+
+  <div class="panel">
+    <h3>🔍 Search History</h3>
+    <p>Manage your recent searches.</p>
+    <button class="secondary" onclick="clearSearchHistory()">
+      Clear Search History
+    </button>
+  </div>
+
+  <div class="panel">
+    <h3>🛡️ Privacy Information</h3>
+    <p>Your MUSICO data is currently stored locally on this device.</p>
+  </div>
+
+</section>
+
 
 <!-- SEARCH -->
 <section id="search" class="page">
   <h2>Search Music</h2>
-  <p>Discover independent music from Jamendo.</p>
-  <input id="onlineSearch" type="search"
-    placeholder="Search Hindi, Bollywood songs...">
-  <button onclick="searchMusic()">Search</button>
-  <div id="onlineResults"></div>
+  <p>Discover music from around the world.</p>
+
+  <input
+    id="onlineSearch"
+    type="search"
+    placeholder="Search any song, artist or album..."
+    oninput="handleLiveSearch()"
+  >
+
+  <div id="onlineResults">
+    <div class="empty">Start typing to discover music.</div>
+  </div>
 </section>
+
 
 <!-- LIBRARY -->
 <section id="library" class="page">
   <h2>Your Library</h2>
-  <button onclick="createPlaylist()">＋ Create Playlist</button>
+
+<div class="panel" onclick="go('obsession')" style="cursor:pointer">
+  <h3>♥ Obsession Songs</h3>
+  <p>Your personal collection of favourite music.</p>
+</div>
+
+<button onclick="createPlaylist()">＋ Create Playlist</button>
   <div id="playlistList"></div>
 
   <div id="playlistView" class="hidden">
@@ -386,97 +849,230 @@ input::placeholder,textarea::placeholder{color:#887d96}
   <h3>Recently Played</h3>
   <div id="recentList" class="empty">No recently played songs yet.</div>
 </section>
+<!-- OBSESSION SONGS -->
+<section id="obsession" class="page">
+  <button class="secondary" onclick="go('library')">← Back to Library</button>
 
-<!-- ABOUT -->
-<section id="about" class="page">
-  <h2>About MUSICO 2.0</h2>
-  <div class="panel">
-    <h3>♫ MUSICO 2.0</h3>
-    <p>Your music. Your world.</p>
-    <p>A music discovery project made for music lovers.</p>
-    <p>Version 2.0</p>
+  <h2>♥ Obsession Songs</h2>
+  <p>Your personal collection of favourite music.</p>
+
+  <div id="obsessionList" class="empty">
+    No songs added yet. Tap ♡ on a song to add it here.
   </div>
 </section>
+  <!-- LYRICS PAGE -->
+<section id="lyrics" class="page">
+  <button class="secondary" onclick="go('player')">← Back to Player</button>
+
+  <h2>♫ Song Lyrics</h2>
+
+  <div class="panel" id="lyricsContent">
+  <h3 id="lyricsTitle">No song selected</h3>
+  <p id="lyricsArtist">Unknown artist</p>
+
+  <div id="lyricsText">
+    Lyrics will appear here when available.
+  </div>
+  </div>
+</section>
+  <!-- NOTIFICATIONS -->
+<section id="notifications" class="page">
+  <h2>🔔 Notifications</h2>
+
+  <div class="panel">
+    <h3>♫ Welcome to MUSICO</h3>
+    <p>A music discovery project made for music lovers.</p>
+    <small>App Information · Version 2.0</small>
+  </div>
+
+  <div class="panel">
+    <h3>🎵 What's New</h3>
+    <p>Discover music, explore playlists and enjoy Live Radio.</p>
+  </div>
+
+  <div class="empty">
+    You're all caught up!
+  </div>
+</section>
+
 
 <!-- ACCOUNT -->
 <section id="account" class="page">
-  <h2>Local Account</h2>
 
-  <div id="accountSetup" class="panel">
-    <div class="profileTop">
-      <div class="avatar">♫</div>
-      <h3>Create Your Local Profile</h3>
-      <p>Your profile is saved on this device.</p>
+  <h2>♫ My Music Identity</h2>
+
+  <!-- PROFILE HEADER -->
+<div class="panel">
+
+  <div style="display:flex;align-items:center;gap:15px;">
+
+    <div id="accountAvatar"
+      style="width:75px;height:75px;border-radius:50%;
+      background:#302044;display:flex;align-items:center;
+      justify-content:center;font-size:32px;">
+      ♫
     </div>
-    <input id="accountNameInput" placeholder="Choose a username">
-    <label>Profile Photo (optional)</label>
-    <input id="accountPhotoInput" type="file" accept="image/*">
-    <button onclick="createLocalAccount()" style="width:100%">
-      Create Account
+
+    <div style="flex:1;">
+      <h2 id="accountUsername">MUSICO User</h2>
+
+      <p id="firebaseUserInfo">Loading account...</p>
+
+      <span style="color:#c49aff;font-size:12px;">
+        🔒 Private Account
+      </span>
+    </div>
+
+  </div>
+
+  <p id="accountBio" style="margin-top:18px;">
+    Music is my identity. ♫
+  </p>
+
+  <button onclick="openEditProfile()"
+    style="width:100%;margin-top:15px;">
+    ✏️ Edit Profile
+  </button>
+
+</div>
+  <!-- EDIT PROFILE PANEL -->
+<div class="panel hidden" id="editProfilePanel">
+
+  <h3>✏️ Edit My Profile</h3>
+
+  <label>Username</label>
+  <input id="editUsername" type="text"
+    maxlength="20" placeholder="Enter username">
+
+  <label>Bio</label>
+  <textarea id="editBio"
+    maxlength="120"
+    placeholder="Tell something about your music taste"></textarea>
+
+  <div style="display:flex;gap:10px;margin-top:15px;">
+
+    <button onclick="saveEditedProfile()">
+      Save Changes
+    </button>
+
+    <button onclick="closeEditProfile()">
+      Cancel
+    </button>
+
+  </div>
+
+  <p id="editProfileStatus"></p>
+
+</div>
+  
+  <!-- MUSICO BADGE VAULT -->
+  <div class="panel" id="badgeVault">
+
+    <h3>🏅 My Badge</h3>
+
+    <div style="display:flex;align-items:center;gap:15px;
+      padding:15px;background:#21152f;border-radius:12px;">
+
+      <div id="activeBadgeIcon"
+        style="font-size:38px;">♫</div>
+
+      <div>
+        <h3 id="activeBadgeName">No badge selected</h3>
+        <p id="activeBadgeDescription">
+          Your featured MUSICO badge will appear here.
+        </p>
+      </div>
+
+    </div>
+
+    <h3 style="margin-top:20px;">Badge Collection</h3>
+
+    <div id="badgeCollection"
+      style="display:grid;grid-template-columns:repeat(2,1fr);
+      gap:10px;">
+
+      <div class="panel">
+        🎧<br>
+        **Headphone**
+        <small>50,000 tickets</small>
+      </div>
+
+      <div class="panel">
+        𝕄<br>
+        **MUSICO Listener**
+        <small>100+ listening hours</small>
+      </div>
+
+      <div class="panel">
+        🐰<br>
+        **Bunny Soul**
+        <small>Limited collection</small>
+      </div>
+
+      <div class="panel">
+        🦋<br>
+        **Butterfly**
+        <small>50,000 tickets</small>
+      </div>
+
+    </div>
+
+    <p style="font-size:12px;color:#aaa;margin-top:12px;">
+      Badge ownership and ticket purchases will be connected later.
+    </p>
+
+  </div>
+
+
+  <!-- MUSIC TASTE -->
+  <div class="panel">
+    <h3>♫ My Music Taste</h3>
+    <div id="accountMusicTaste">
+      <p>Set your favourite music genres.</p>
+    </div>
+  </div>
+
+  <!-- CURRENTLY LISTENING -->
+  <div class="panel">
+    <h3>🎧 Currently Listening</h3>
+    <div id="accountCurrentSong">
+      <p>Your selected favourite song will appear here.</p>
+    </div>
+  </div>
+
+  <!-- SHARED PLAYLISTS -->
+  <div class="panel">
+    <h3>▤ Shared Playlists</h3>
+    <div id="accountSharedPlaylists">
+      <p>Your shared playlists will appear here.</p>
+    </div>
+  </div>
+
+  <!-- MUSIC ACTIVITY -->
+  <div class="panel">
+    <h3>♫ Music Activity</h3>
+    <div id="accountMusicActivity">
+      <p>Your music activity will appear here.</p>
+    </div>
+  </div>
+
+  <!-- PRIVACY -->
+  <div class="panel">
+    <h3>🔒 Privacy & Security</h3>
+    <p>Your profile is private. Only approved followers can access your shared music and playlists.</p>
+    <p>Message access is limited to approved followers.</p>
+  </div>
+
+  <!-- LOGOUT -->
+  <div class="panel">
+    <button onclick="logoutFromFirebase()"
+      style="width:100%;margin-top:5px;">
+      Log Out
     </button>
   </div>
 
-  <div id="accountDashboard" class="hidden">
-    <div class="panel profileTop">
-      <div class="avatar" id="accountAvatar">♫</div>
-      <h2 id="accountUsername">Username</h2>
-      <p>Local MUSICO Member</p>
-      <button class="secondary" onclick="editProfile()">Edit Profile</button>
-    </div>
-
-    <h3>Listening Stats</h3>
-    <div class="statGrid">
-      <div class="stat"><strong id="statPlayed">0</strong><small>Played</small></div>
-      <div class="stat"><strong id="statPlaylists">0</strong><small>Playlists</small></div>
-      <div class="stat"><strong id="statRecent">0</strong><small>Recent</small></div>
-    </div>
-
-    <h3>Your Updates</h3>
-    <div class="panel" id="accountUpdates">
-      <p>No updates yet.</p>
-    </div>
-
-    <h3>Account Menu</h3>
-    <div class="panel">
-      <div class="setting" onclick="openAccountSettings()">
-        <div>Settings & Privacy<small>Manage your local account</small></div>
-        <span>›</span>
-      </div>
-      <div class="setting" onclick="showAccountRecent()">
-        <div>Recently Played<small>Your listening history</small></div>
-        <span>›</span>
-      </div>
-      <div class="setting" onclick="logoutLocalAccount()">
-        <div>Log Out<small>Leave this local profile</small></div>
-        <span>›</span>
-      </div>
-    </div>
-  </div>
-
-  <div id="accountSettings" class="hidden">
-    <div class="panel">
-      <button class="secondary" onclick="backToAccount()">← Back</button>
-      <h2>Settings & Privacy</h2>
-
-      <div class="setting"><div>Account Settings<small>Profile details</small></div><span>›</span></div>
-      <div class="setting"><div>Content & Display<small>App appearance</small></div><span>›</span></div>
-      <div class="setting"><div>Privacy & Social<small>Local profile privacy</small></div><span>›</span></div>
-      <div class="setting"><div>Playback Settings<small>Music player</small></div><span>›</span></div>
-      <div class="setting"><div>Notifications<small>App notifications</small></div><span>›</span></div>
-      <div class="setting"><div>Apps & Devices<small>Device information</small></div><span>›</span></div>
-      <div class="setting"><div>Data-saving<small>Data usage</small></div><span>›</span></div>
-      <div class="setting"><div>Media Quality<small>Streaming quality</small></div><span>›</span></div>
-    </div>
-  </div>
-
-  <div id="accountRecent" class="hidden">
-    <div class="panel">
-      <button class="secondary" onclick="backToAccount()">← Back</button>
-      <h3>Recently Played</h3>
-      <div id="accountRecentList"></div>
-    </div>
-  </div>
 </section>
+
 
 <!-- FULL PLAYER -->
 
@@ -495,7 +1091,7 @@ input::placeholder,textarea::placeholder{color:#887d96}
       </div>
       <button class="heart-btn" id="favoriteButton" onclick="toggleFavorite()">♡</button>
     </div>
-
+    <button class="secondary" onclick="go('lyrics')">♫ Lyrics</button>
     <input id="progress" type="range" min="0" max="100" value="0">
 
     <div class="timeRow">
@@ -534,6 +1130,7 @@ input::placeholder,textarea::placeholder{color:#887d96}
 
 <!-- AUDIO -->
 <audio id="audioPlayer" preload="none"></audio>
+  <audio id="radioPlayer" preload="none"></audio>
 
 <!-- BOTTOM NAVIGATION -->
 <nav class="nav">
@@ -546,20 +1143,527 @@ input::placeholder,textarea::placeholder{color:#887d96}
   <button onclick="go('library')" data-page="library">
     <span>▤</span>Library
   </button>
-  <button onclick="go('about')" data-page="about">
-    <span>ⓘ</span>About
+  <button onclick="go('ultra')" data-page="ultra">
+  <span>♛</span>ULTRA
   </button>
   <button onclick="go('account')" data-page="account">
     <span>♙</span>Account
   </button>
 </nav>
+  <!-- ULTRA PREMIUM -->
+<section id="ultra" class="page">
 
+  <h2>♛ MUSICO ULTRA</h2>
+
+  <div class="panel" style="text-align:center;padding:25px;">
+
+    <div style="font-size:55px;">♛</div>
+
+    <h2>Welcome to ULTRA</h2>
+
+    <p>Your music. Your rewards. Your membership.</p>
+
+  </div>
+
+  <!-- MUSICO TICKET WALLET -->
+<div class="panel" id="ultraTicketWallet">
+
+  <h3>🎟️ My Ticket Wallet</h3>
+
+  <div style="
+    background:#321B50;
+    border:2px solid #D7B36B;
+    border-radius:12px;
+    padding:22px 15px;
+    color:#F2D18C;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  ">
+
+    <div style="
+      border:1px solid #C9A45D;
+      border-radius:8px;
+      padding:18px 10px;
+    ">
+
+      <p style="font-size:12px;letter-spacing:3px;">
+        ♫ MUSICO ♫
+      </p>
+
+      <h2 style="
+        font-size:27px;
+        margin:15px 0;
+        color:#F2D18C;
+      ">
+        MUSIC REWARD
+      </h2>
+
+      <h3 style="letter-spacing:4px;">
+        TICKET
+      </h3>
+
+      <div style="
+        height:1px;
+        background:#C9A45D;
+        margin:18px 0;
+      "></div>
+
+      <div style="font-size:12px;letter-spacing:2px;">
+        YOUR TICKET BALANCE
+      </div>
+
+      <h1 id="ultraTicketBalance"
+        style="font-size:35px;margin:10px 0;">
+        0
+      </h1>
+
+      <p style="font-size:11px;">
+        MUSICO ULTRA REWARDS
+      </p>
+
+    </div>
+
+  </div>
+
+  <div style="
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:15px;
+  ">
+
+    <div style="background:#21152F;padding:15px;border-radius:10px;">
+      <small>Earned Tickets</small>
+      <h3 id="ultraEarnedTickets">0</h3>
+    </div>
+
+    <div style="background:#21152F;padding:15px;border-radius:10px;">
+      <small>Redeemed Tickets</small>
+      <h3 id="ultraRedeemedTickets">0</h3>
+    </div>
+
+  </div>
+
+  <p style="font-size:11px;color:#aaa;margin-top:12px;">
+    Ticket balances will be connected to the secure reward system.
+  </p>
+
+</div>
+  <!-- EARN MUSICO TICKETS -->
+<div class="panel" id="earnTickets">
+
+  <h3>🎁 Earn MUSICO Tickets</h3>
+
+  <div class="panel">
+    <h3>🎧 Music Listening</h3>
+    <p>Listen to music and earn reward tickets.</p>
+    <small>Verified listening rewards</small>
+  </div>
+
+  <div class="panel">
+    <h3>🔥 Daily Login Streak</h3>
+    <p>Visit MUSICO daily and maintain your streak.</p>
+    <small>Daily reward system</small>
+  </div>
+
+  <div class="panel">
+    <h3>🎉 Events & Challenges</h3>
+    <p>Participate in special music events and challenges.</p>
+    <small>Limited-time rewards</small>
+  </div>
+
+</div>
+
+<!-- MUSICO MEMBERSHIP CARD -->
+<div class="panel" id="ultraMembershipCard">
+  <h3>👑 MUSICO MEMBERSHIP</h3>
+
+  <div style="
+    background:#21152F;
+    border:2px solid #D7B36B;
+    border-radius:12px;
+    padding:22px 16px;
+    text-align:center;
+    color:#F2D18C;
+  ">
+    <div style="
+      border:1px solid #C9A45D;
+      border-radius:8px;
+      padding:20px 12px;
+    ">
+      <p style="letter-spacing:3px;font-size:12px;">
+        ♫ MUSICO ♫
+      </p>
+
+      <h2 style="margin:16px 0;">
+        ULTRA
+      </h2>
+
+      <div style="
+        height:1px;
+        background:#C9A45D;
+        margin:15px 0;
+      "></div>
+
+      <h3 id="ultraMembership">
+        No active membership
+      </h3>
+
+      <p style="font-size:11px;margin-top:12px;">
+        YOUR MUSIC. YOUR MEMBERSHIP.
+      </p>
+    </div>
+  </div>
+</div>
+
+
+<!-- MUSICO BADGE VAULT -->
+<div class="panel" id="ultraBadgeRedemption">
+
+  <h3>🏆 MUSICO BADGE VAULT</h3>
+
+  <p style="font-size:13px;color:#BFAED5;">
+    Collect exclusive badges and show your music identity.
+  </p>
+
+  <div style="
+    background:linear-gradient(145deg,#21152F,#100B18);
+    border:2px solid #D7B36B;
+    border-radius:16px;
+    padding:22px 15px;
+    text-align:center;
+    color:#F2D18C;
+  ">
+
+    <div style="
+      font-size:48px;
+      margin-bottom:10px;
+    ">♛</div>
+
+    <h2 style="
+      letter-spacing:3px;
+      font-family:Georgia,serif;
+    ">
+      BADGE VAULT
+    </h2>
+
+    <p style="font-size:12px;color:#D8C5E8;">
+      YOUR COLLECTION. YOUR IDENTITY.
+    </p>
+
+    <button onclick="openBadgeVault()" style="
+      margin-top:15px;
+      width:100%;
+      padding:14px;
+      background:linear-gradient(90deg,#C49AFF,#8A55D7);
+      color:white;
+      border:1px solid #E4C8FF;
+      border-radius:10px;
+      font-weight:bold;
+      letter-spacing:1px;
+    ">
+      OPEN BADGE VAULT
+    </button>
+
+  </div>
+</div>
+
+<!-- BADGE VAULT SCREEN -->
+<div id="badgeVaultScreen" class="hidden">
+
+  <div class="panel">
+
+    <button onclick="closeBadgeVault()">
+      ← BACK TO ULTRA
+    </button>
+
+    <h2 style="text-align:center;">
+      ♛ BADGE VAULT
+    </h2>
+
+    <div style="
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:20px;
+    ">
+
+      <button onclick="showBadgeTab('buy')">
+        BUY BADGES
+      </button>
+
+      <button onclick="showBadgeTab('owned')">
+        OWNED BADGES
+      </button>
+
+    </div>
+
+    <div id="badgeBuySection">
+      <h3>AVAILABLE BADGES</h3>
+      <p>Exclusive MUSICO badges will appear here.</p>
+    </div>
+
+    <div id="badgeOwnedSection" class="hidden">
+      <h3>YOUR OWNED BADGES</h3>
+      <p>Your collected badges will appear here.</p>
+    </div>
+
+  </div>
+</div>
+
+
+  <!-- MUSICO TRANSACTION HISTORY -->
+<div class="panel" id="ultraTransactionHistory">
+
+  <h3>📜 TRANSACTION HISTORY</h3>
+
+  <div style="
+    background:#21152F;
+    border:2px solid #D7B36B;
+    border-radius:12px;
+    padding:18px 14px;
+    color:#F2D18C;
+  ">
+
+    <div style="text-align:center;padding:12px;">
+      <div style="font-size:38px;">📜</div>
+      <h3>MUSICO RECORDS</h3>
+      <p style="font-size:12px;">
+        Your reward activity in one place.
+      </p>
+    </div>
+
+    <div style="
+      height:1px;
+      background:#C9A45D;
+      margin:12px 0;
+    "></div>
+
+    <div id="ultraTransactionList"
+      style="text-align:center;padding:15px 5px;">
+
+      <p style="font-size:14px;">
+        No transactions yet.
+      </p>
+
+      <small style="color:#B9A9C9;">
+        Your ticket and badge activity will appear here.
+      </small>
+
+    </div>
+
+  </div>
+</div>
+
+</section>
+<!-- SETTINGS -->
+<section id="settings" class="page">
+  <h2>⚙ Settings</h2>
+
+  <div class="panel setting" onclick="go('account')">
+    <div>
+      <h3>♙ Account</h3>
+      <small>Username · Profile information</small>
+    </div>
+    <span>›</span>
+  </div>
+
+  <div class="panel setting" onclick="go('displaySettings')">
+    <div>
+      <h3>♫ Content & Display</h3>
+      <small>Theme · Language · Appearance</small>
+    </div>
+    <span>›</span>
+  </div>
+
+  <div class="panel setting" onclick="go('privacySettings')">
+  <div>
+    <h3>🔒 Privacy</h3>
+    <small>Listening history · Search history · Privacy controls</small>
+  </div>
+  <span>›</span>
+  </div>
+
+  <div class="panel setting" onclick="go('playbackSettings')">
+  <div>
+    <h3>🎧 Playback</h3>
+    <small>Autoplay · Playback controls · Audio settings</small>
+  </div>
+  <span>›</span>
+  </div>
+
+  <div class="panel">
+    <h3>🔔 Notifications</h3>
+    <p>Updates · New features</p>
+  </div>
+
+  <div class="panel">
+    <h3>▤ Storage & Data</h3>
+    <p>Storage usage · Data saver</p>
+  </div>
+
+  <div class="panel">
+    <h3>ⓘ About MUSICO</h3>
+    <p>App version · Help · Contact</p>
+  </div>
+</section>
+
+<!-- CONTENT & DISPLAY -->
+<section id="displaySettings" class="page">
+  <button class="secondary" onclick="go('settings')">← Back</button>
+
+  <h2>Content & Display</h2>
+
+  <h3>🎨 Theme</h3>
+<div class="theme-options">
+
+  <button type="button" class="theme-option"
+    onclick="changeTheme('dark')" data-theme="dark">
+    <span class="theme-preview dark-preview"></span>
+    <span>Dark</span>
+    <span class="theme-check">✓</span>
+  </button>
+
+  <button type="button" class="theme-option"
+    onclick="changeTheme('light')" data-theme="light">
+    <span class="theme-preview light-preview"></span>
+    <span>Light</span>
+    <span class="theme-check">✓</span>
+  </button>
+
+  <button type="button" class="theme-option"
+    onclick="changeTheme('special')" data-theme="special">
+    <span class="theme-preview special-preview"></span>
+    <span>Special</span>
+    <span class="theme-check">✓</span>
+  </button>
+
+  <button type="button" class="theme-option"
+    onclick="changeTheme('event')" data-theme="event">
+    <span class="theme-preview event-preview"></span>
+    <span>Event</span>
+    <span class="theme-check">✓</span>
+  </button>
+  <button type="button" class="theme-option"
+  onclick="changeTheme('diwali')" data-theme="diwali">
+  <span class="theme-preview diwali-preview"></span>
+  <span>Diwali 🪔</span>
+  <span class="theme-check">⭕</span>
+  </button>
+  
+
+  <h3>🌐 Language</h3>
+
+<div class="setting">
+  <div>
+    App Language
+    <small>Choose language</small>
+  </div>
+</div>
+
+<div class="language-options">
+
+  <button type="button" class="language-option" data-language="en" onclick="changeLanguage('en')">English <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="hi" onclick="changeLanguage('hi')">हिन्दी <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="bn" onclick="changeLanguage('bn')">বাংলা <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="te" onclick="changeLanguage('te')">తెలుగు <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="mr" onclick="changeLanguage('mr')">मराठी <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="ta" onclick="changeLanguage('ta')">தமிழ் <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="ur" onclick="changeLanguage('ur')">اردو <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="gu" onclick="changeLanguage('gu')">ગુજરાતી <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="kn" onclick="changeLanguage('kn')">ಕನ್ನಡ <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="or" onclick="changeLanguage('or')">ଓଡ଼ିଆ <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="ml" onclick="changeLanguage('ml')">മലയാളം <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="pa" onclick="changeLanguage('pa')">ਪੰਜਾਬੀ <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="as" onclick="changeLanguage('as')">অসমীয়া <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="mai" onclick="changeLanguage('mai')">मैथिली <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="sa" onclick="changeLanguage('sa')">संस्कृत <span class="language-check">⭕</span></button>
+  <button type="button" class="language-option" data-language="ks" onclick="changeLanguage('ks')">कॉशुर <span class="language-check">⭕</span></button>
+
+</div>
+</section>
+</div>
+
+  
 <script>
 
 const JAMENDO_CLIENT_ID = "eaec79e8";
 const STORAGE_KEY = "musico20_playlists";
 const RECENT_KEY = "musico20_recent";
 const ACCOUNT_KEY = "musico20_local_account";
+// MUSICO PROFILE SELECTION
+
+let selectedGender = "";
+let selectedAvatar = "";
+
+function selectGender(gender) {
+  selectedGender = gender;
+
+  document.querySelectorAll(".gender-option").forEach(button => {
+    button.classList.remove("selected");
+
+    if(button.textContent.includes(gender)) {
+      button.classList.add("selected");
+    }
+  });
+}
+
+function selectAvatar(number) {
+  selectedAvatar = "avatar_" + String(number).padStart(2, "0");
+
+  document.querySelectorAll(".avatar-option").forEach(button => {
+    button.classList.remove("selected");
+  });
+
+  const selectedButton = document.querySelector(
+    `.avatar-option:nth-child(${number})`
+  );
+
+  if(selectedButton) {
+    selectedButton.classList.add("selected");
+  }
+}
+  let selectedPhotoURL = "";
+
+function importGooglePhoto() {
+  const user = window.firebaseAuth?.currentUser;
+
+  if(user && user.photoURL) {
+    selectedPhotoURL = user.photoURL;
+
+    document.getElementById("profileStatus").textContent =
+      "Google profile picture selected!";
+
+    selectedAvatar = "";
+  } else {
+    document.getElementById("profileStatus").textContent =
+      "Google profile picture is not available.";
+  }
+}
+
+function handleProfilePhoto(event) {
+  const file = event.target.files[0];
+
+  if(!file) return;
+
+  if(!file.type.startsWith("image/")) {
+    alert("Please select an image.");
+    return;
+  }
+
+  selectedPhotoURL = URL.createObjectURL(file);
+  selectedAvatar = "";
+
+  document.getElementById("profileStatus").textContent =
+    "Picture selected successfully!";
+}
+
+document.getElementById("galleryPhoto")
+  .addEventListener("change", handleProfilePhoto);
+
+document.getElementById("cameraPhoto")
+  .addEventListener("change", handleProfilePhoto);
 
 let playlists = loadData();
 let currentPlaylist = null;
@@ -568,7 +1672,35 @@ let currentTrackIndex = -1;
 let currentTrack = null;
 let playedCount = 0;
 let shuffleEnabled = false;
-let repeatEnabled = false;
+let repeatEnabled = false
+let autoplayEnabled = true;
+  function savePlaybackSettings(){
+  localStorage.setItem(
+    "musico20_autoplay",
+    autoplayEnabled ? "on" : "off"
+  );
+}
+function toggleAutoplay(){
+  autoplayEnabled = !autoplayEnabled;
+
+  savePlaybackSettings();
+  updatePlaybackSettingsUI();
+}
+
+function updatePlaybackSettingsUI(){
+  const button = document.getElementById("autoplayToggle");
+
+  if(button){
+    button.textContent =
+      autoplayEnabled ? "Autoplay: ON" : "Autoplay: OFF";
+  }
+}
+function loadPlaybackSettings(){
+  autoplayEnabled =
+    localStorage.getItem("musico20_autoplay") !== "off";
+
+  updatePlaybackSettingsUI();
+}
   
 const FAVORITES_KEY = "musico20_favorites";
 
@@ -583,7 +1715,107 @@ try {
 function saveFavorites(){
   localStorage.setItem(FAVORITES_KEY,JSON.stringify(favorites));
 }
+  let currentLanguage =
+  localStorage.getItem("musico20_language") || "en";
 
+function updateLanguageOptions(){
+  document.querySelectorAll(".language-option").forEach(button=>{
+    const selected = button.dataset.language === currentLanguage;
+    const indicator = button.querySelector(".language-check");
+
+    if(indicator){
+      indicator.textContent = selected ? "🔘" : "⭕";
+    }
+  });
+}
+
+function changeLanguage(language){
+  currentLanguage = language;
+
+  localStorage.setItem("musico20_language",language);
+
+ }
+  function changeTheme(theme){
+  document.body.classList.remove(
+    "light-theme",
+"special-theme",
+"event-theme",
+"diwali-theme"
+  );
+
+  
+  if(theme==="light"){
+  document.body.classList.add("light-theme");
+}
+else if(theme==="special"){
+  document.body.classList.add("special-theme");
+}
+else if(theme==="event"){
+  document.body.classList.add("event-theme");
+}
+else if(theme==="diwali"){
+  document.body.classList.add("diwali-theme");
+  }
+
+    
+
+  localStorage.setItem("musico20_theme",theme);
+    document.querySelectorAll(".theme-option").forEach(button=>{
+  const selected = button.dataset.theme === theme;
+  const indicator = button.querySelector(".theme-check");
+
+  if(indicator){
+    indicator.textContent = selected ? "🔘" : "⭕";
+  }
+});
+
+  const names={
+    dark:"Dark",
+    light:"Light",
+    special:"Special",
+    event:"Event"
+  };
+
+}
+
+function loadTheme(){
+  const theme=localStorage.getItem("musico20_theme") || "dark";
+
+  document.body.classList.remove(
+    "light-theme",
+    "special-theme",
+    "event-theme",
+    "diwali-theme"
+  );
+
+  if(theme==="light"){
+    document.body.classList.add("light-theme");
+  }
+  else if(theme==="special"){
+    document.body.classList.add("special-theme");
+  }
+  else if(theme==="event"){
+    document.body.classList.add("event-theme");
+  }
+  else if(theme==="diwali"){
+    document.body.classList.add("diwali-theme");
+  }
+
+  document.querySelectorAll(".theme-option").forEach(button=>{
+    const selected = button.dataset.theme === theme;
+    const indicator = button.querySelector(".theme-check");
+
+    if(indicator){
+      indicator.textContent = selected ? "🔘" : "⭕";
+    }
+  });
+
+}
+
+function backToSettings(){
+  document.getElementById("displaySettings").classList.add("hidden");
+  document.getElementById("settings").classList.remove("hidden");
+  }
 function toggleFavorite(){
   if(!currentTrack){
     toast("Choose a song first.");
@@ -602,7 +1834,8 @@ function toggleFavorite(){
   }
 
   saveFavorites();
-  updateFavoriteButton();
+renderObsessionSongs();
+updateFavoriteButton();
 }
 
 function updateFavoriteButton(){
@@ -616,7 +1849,44 @@ function updateFavoriteButton(){
   button.textContent=isFavorite?"♥":"♡";
 }
 
+function renderObsessionSongs(){
+  const list=document.getElementById("obsessionList");
+
+  if(!favorites.length){
+    list.innerHTML='<div class="empty">No songs added yet. Tap ♡ on a song to add it here.</div>';
+    return;
+  }
+
+  list.innerHTML=favorites.map((song,index)=>`
+    <div class="track">
+      <img class="cover" src="${coverFor(song)}">
+      <div class="track-info">
+        <strong>${safeText(song.name)}</strong>
+        <small>${safeText(song.artist_name)}</small>
+      </div>
+      <button onclick="playObsessionSong(${index})">▶</button>
+      <button class="secondary" onclick="removeObsessionSong(${index})">✕</button>
+    </div>
+  `).join("");
+}
+
+function playObsessionSong(index){
+  const song=favorites[index];
+  if(!song) return;
+
+  currentTrackList=favorites;
+  currentTrackIndex=index;
+  playTrack(song);
+}
+
+function removeObsessionSong(index){
+  favorites.splice(index,1);
+  saveFavorites();
+  renderObsessionSongs();
+  updateFavoriteButton();
+  }
 const audio = document.getElementById("audioPlayer");
+  const radioAudio = document.getElementById("radioPlayer");
 
 function go(page){
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
@@ -628,12 +1898,46 @@ function go(page){
   });
 
   if(page==="library") renderLibrary();
-  if(page==="home") renderHome();
+  if(page==="obsession") renderObsessionSongs();
+  if(page==="home"){
+  renderHome();
+  loadTrendingMusic();
+  }
   if(page==="account") renderAccount();
 }
 
 function toast(message){
-  alert(message);
+  let box = document.getElementById("musicoToast");
+
+  if(!box){
+    box = document.createElement("div");
+    box.id = "musicoToast";
+
+    box.style.cssText = `
+      position:fixed;
+      bottom:110px;
+      left:50%;
+      transform:translateX(-50%);
+      background:#281d38;
+      color:white;
+      padding:12px 20px;
+      border-radius:12px;
+      z-index:99999;
+      box-shadow:0 4px 15px #0005;
+      font-size:14px;
+    `;
+
+    document.body.appendChild(box);
+  }
+
+  box.textContent = message;
+  box.style.display = "block";
+
+  clearTimeout(box.timer);
+
+  box.timer = setTimeout(()=>{
+    box.style.display = "none";
+  },2500);
 }
 
 function loadData(){
@@ -739,7 +2043,7 @@ function renderPlaylistSongs(){
   if(!currentPlaylist.songs.length){
     box.innerHTML='<div class="empty">This playlist is empty. Search music and add songs.</div>';
     return;
-  }
+      }
 
   box.innerHTML=currentPlaylist.songs.map((song,index)=>`
     <div class="track">
@@ -819,14 +2123,13 @@ function makeTrackCard(track,index){
       <div class="track-info">
         <strong>${safeText(track.name)}</strong>
         <small>${safeText(track.artist_name)}</small>
-        </div>
+      </div>
       <button onclick="playSearchTrack(${index})">▶</button>
       <button class="secondary" onclick="addSearchTrack(${index})">＋</button>
     </div>
   `;
 }
-
-function renderTracks(tracks,elementId){
+  function renderTracks(tracks,elementId){
   const box=document.getElementById(elementId);
   if(!tracks.length){
     box.innerHTML='<div class="empty">No songs found.</div>';
@@ -834,7 +2137,28 @@ function renderTracks(tracks,elementId){
   }
   box.innerHTML=tracks.map((track,index)=>makeTrackCard(track,index)).join("");
 }
+let liveSearchTimer;
 
+function handleLiveSearch(){
+  clearTimeout(liveSearchTimer);
+
+  const query = document.getElementById("onlineSearch").value.trim();
+  const results = document.getElementById("onlineResults");
+
+  if(!query){
+    searchTracks = [];
+    results.innerHTML =
+      '<div class="empty">Start typing to discover music.</div>';
+    return;
+  }
+
+  results.innerHTML =
+    '<div class="empty">Searching music...</div>';
+
+  liveSearchTimer = setTimeout(()=>{
+    searchMusic();
+  },500);
+}
 let searchTracks=[];
 
 async function searchMusic(){
@@ -847,6 +2171,27 @@ async function searchMusic(){
   }
 
   results.innerHTML='<div class="empty">Searching music...</div>';
+  let history = [];
+
+try{
+  history = JSON.parse(
+    localStorage.getItem("musico20_search_history")
+  ) || [];
+}catch(e){
+  history = [];
+}
+
+history = [
+  query,
+  ...history.filter(item =>
+    item.toLowerCase() !== query.toLowerCase()
+  )
+].slice(0,20);
+
+localStorage.setItem(
+  "musico20_search_history",
+  JSON.stringify(history)
+);
 
   try{
     const url="https://api.jamendo.com/v3.0/tracks/"+
@@ -872,7 +2217,75 @@ async function searchMusic(){
     results.innerHTML='<div class="empty">Music search failed. Check your internet connection and try again.</div>';
   }
 }
+let trendingTracks = [];
 
+async function loadTrendingMusic(){
+  const box = document.getElementById("trendingMusic");
+
+  try{
+    const url =
+      "https://api.jamendo.com/v3.0/charts/track/"+
+      "?client_id="+encodeURIComponent(JAMENDO_CLIENT_ID)+
+      "&format=json"+
+      "&limit=8"+
+      "&order=trending"+
+      "&audioformat=mp32";
+
+    const response = await fetch(url);
+    if(!response.ok) throw new Error("Failed");
+   const data = await response.json();
+const chartTracks = data.results || [];
+const ids = chartTracks.map(item=>item.id).filter(Boolean);
+
+const tracksUrl =
+  "https://api.jamendo.com/v3.0/tracks/"+
+  "?client_id="+encodeURIComponent(JAMENDO_CLIENT_ID)+
+  "&format=json"+
+  "&limit=8"+
+  "&audioformat=mp32"+
+  "&id="+ids.join("+");
+
+const tracksResponse = await fetch(tracksUrl);
+if(!tracksResponse.ok) throw new Error("Track details failed");
+
+const tracksData = await tracksResponse.json();
+const trackMap = new Map(
+  (tracksData.results || []).map(song=>[String(song.id),song])
+);
+
+trendingTracks = ids
+  .map(id=>trackMap.get(String(id)))
+  .filter(Boolean);
+
+    if(!trendingTracks.length){
+      box.innerHTML = "No trending tracks available.";
+      return;
+    }
+
+    box.innerHTML = trendingTracks.map((song,index)=>`
+      <div class="track">
+        <img class="cover" src="${coverFor(song)}">
+        <div class="track-info">
+          <strong>${safeText(song.name)}</strong>
+          <small>${safeText(song.artist_name)}</small>
+        </div>
+        <button onclick="playTrendingTrack(${index})">▶</button>
+      </div>
+    `).join("");
+
+  }catch(error){
+    box.innerHTML = "Trending music could not load. Try again later.";
+  }
+}
+
+function playTrendingTrack(index){
+  const song = trendingTracks[index];
+  if(!song) return;
+
+  currentTrackList = trendingTracks;
+  currentTrackIndex = index;
+  playTrack(song);
+  }
 function playSearchTrack(index){
   if(!searchTracks[index]) return;
   currentTrackList=searchTracks;
@@ -922,6 +2335,7 @@ function playRecommended(index){
   currentTrackIndex=index;
   playTrack(song);
   }
+  
 function playPlaylistSong(index){
   if(!currentPlaylist) return;
   currentTrackList=currentPlaylist.songs;
@@ -941,7 +2355,7 @@ function updatePlayButtons(){
   document.getElementById("mainPlayButton").textContent=playing?"Ⅱ":"▶";
   document.getElementById("miniPlayButton").textContent=playing?"Ⅱ":"▶";
 }
-function toggleShuffle(){
+  function toggleShuffle(){
   shuffleEnabled = !shuffleEnabled;
   const button = document.getElementById("shuffleButton");
   button.style.color = shuffleEnabled ? "#c49aff" : "white";
@@ -954,6 +2368,16 @@ function toggleRepeat(){
   button.style.color = repeatEnabled ? "#c49aff" : "white";
   toast(repeatEnabled ? "Repeat ON" : "Repeat OFF");
 }
+  function updateLyricsUI(track){
+  document.getElementById("lyricsTitle").textContent =
+    track.name || "Unknown song";
+
+  document.getElementById("lyricsArtist").textContent =
+    track.artist_name || "Unknown artist";
+
+  document.getElementById("lyricsText").textContent =
+    "Lyrics are not available yet.";
+  }
 function updateTrackUI(track){
   document.getElementById("playerTitle").textContent=track.name || "Unknown song";
   document.getElementById("playerArtist").textContent=track.artist_name || "Unknown artist";
@@ -963,6 +2387,7 @@ function updateTrackUI(track){
   document.getElementById("miniArtist").textContent=track.artist_name || "Unknown artist";
   document.getElementById("miniPlayer").style.display="flex";
   renderRecommendations();
+  updateLyricsUI(track);
   updateFavoriteButton();
 }
 
@@ -974,9 +2399,9 @@ function addToRecentlyPlayed(track){
   renderRecent();
   renderHome();
 }
-
 function renderRecent(){
   const items=loadRecent();
+
   const html=items.length
     ?items.map((song,index)=>`
       <div class="track">
@@ -990,9 +2415,26 @@ function renderRecent(){
     `).join("")
     :'<div class="empty">No recently played songs yet.</div>';
 
-  document.getElementById("recentList").innerHTML=html;
-  document.getElementById("homeRecent").innerHTML=html;
-  document.getElementById("accountRecentList").innerHTML=html;
+  const recentList=document.getElementById("recentList");
+  const homeRecent=document.getElementById("homeRecent");
+  const accountRecent=document.getElementById("accountRecentList");
+
+  if(recentList) recentList.innerHTML=html;
+  if(homeRecent) homeRecent.innerHTML=html;
+  if(accountRecent) accountRecent.innerHTML=html;
+}
+  function clearRecent(){
+  localStorage.removeItem("musico20_recent");
+
+  renderRecent();
+  renderHome();
+
+  toast("Listening history cleared.");
+  }
+function clearSearchHistory(){
+  localStorage.removeItem("musico20_search_history");
+
+  toast("Search history cleared.");
 }
 
 function playRecent(index){
@@ -1031,16 +2473,20 @@ function playTrack(track){
   playedCount++;
   updateAccountStats();
 
-  go("player");
 
-  const playPromise=audio.play();
+  if(autoplayEnabled){
+  const playPromise = audio.play();
+
   if(playPromise && typeof playPromise.catch==="function"){
     playPromise.catch(()=>{
       updatePlayButtons();
       toast("Tap the play button to start playback.");
     });
   }
-  updatePlayButtons();
+}
+
+updatePlayButtons();
+
 }
 
 function togglePlay(){
@@ -1062,17 +2508,30 @@ function nextTrack(){
 
   if(shuffleEnabled && currentTrackList.length > 1){
     let newIndex;
+
     do{
-      newIndex=Math.floor(Math.random()*currentTrackList.length);
+      newIndex=Math.floor(
+        Math.random()*currentTrackList.length
+      );
     }while(newIndex===currentTrackIndex);
 
     currentTrackIndex=newIndex;
   }else{
-    currentTrackIndex=(currentTrackIndex+1)%currentTrackList.length;
+    currentTrackIndex=
+      (currentTrackIndex+1)%currentTrackList.length;
   }
 
-  playTrack(currentTrackList[currentTrackIndex]);
+  if(autoplayEnabled){
+    playTrack(currentTrackList[currentTrackIndex]);
+  }else{
+    currentTrack=currentTrackList[currentTrackIndex];
+    audio.pause();
+    audio.src=currentTrack.audio;
+    audio.load();
+    updateTrackUI(currentTrack);
+    updatePlayButtons();
   }
+}
 
 function previousTrack(){
   if(!currentTrackList.length) return;
@@ -1168,79 +2627,161 @@ function createLocalAccount(){
   }
 }
 
-function renderAccount(){
-  const account=loadAccount();
+window.renderAccount = async function(){
 
-  document.getElementById("accountSetup").classList.toggle("hidden",!!account);
-  document.getElementById("accountDashboard").classList.toggle("hidden",!account);
-  document.getElementById("accountSettings").classList.add("hidden");
-  document.getElementById("accountRecent").classList.add("hidden");
+  const info = document.getElementById("firebaseUserInfo");
+  const usernameElement = document.getElementById("accountUsername");
+  const avatarElement = document.getElementById("accountAvatar");
 
-  if(!account) return;
+  const user = window.firebaseAuth?.currentUser;
 
-  document.getElementById("accountUsername").textContent=account.username;
+  if(!info || !user) return;
 
-  const avatar=document.getElementById("accountAvatar");
-  avatar.innerHTML=account.photo
-    ?`<img src="${account.photo}" alt="Profile photo">`
-    :safeText(account.username.charAt(0).toUpperCase());
+  info.textContent = user.email || "MUSICO Member";
 
-  updateAccountStats();
+  try {
+    const profileRef = doc(
+      window.firebaseDB,
+      "users",
+      user.uid
+    );
+
+  const snapshot = await window.firestoreGetDoc(profileRef);
+
+    if(!snapshot.exists()) return;
+
+    const profile = snapshot.data();
+
+    if(usernameElement){
+      usernameElement.textContent = profile.username || "MUSICO User";
+      const bioElement = document.getElementById("accountBio");
+
+if(bioElement){
+  bioElement.textContent =
+    profile.bio || "Music is my identity. ♫";
 }
+    }
+
+    if(avatarElement){
+
+      if(profile.photoURL){
+        avatarElement.innerHTML = "";
+
+        const img = document.createElement("img");
+        img.src = profile.photoURL;
+        img.style.width = "100%";
+        img.style.height = "100%";
+        img.style.objectFit = "cover";
+        img.style.borderRadius = "50%";
+
+        avatarElement.appendChild(img);
+
+      }else if(profile.avatarId){
+        avatarElement.textContent = "♫";
+      }
+    }
+
+  } catch(error) {
+    console.error("Account loading error:", error);
+  }
+};
 
 function updateAccountStats(){
-  const account=loadAccount();
-  if(!account) return;
+  // Old local account stats removed.
+}
+  function openEditProfile(){
 
-  document.getElementById("statPlayed").textContent=playedCount;
-  document.getElementById("statPlaylists").textContent=playlists.length;
-  document.getElementById("statRecent").textContent=loadRecent().length;
+  const panel = document.getElementById("editProfilePanel");
 
-  const updates=document.getElementById("accountUpdates");
-  updates.innerHTML=`
-    <p>Welcome, ${safeText(account.username)}!</p>
-    <p>Your MUSICO 2.0 local profile is active on this device.</p>
-  `;
+  document.getElementById("editUsername").value =
+    document.getElementById("accountUsername").textContent;
+
+  document.getElementById("editBio").value =
+    document.getElementById("accountBio").textContent;
+
+  panel.classList.remove("hidden");
 }
 
-function editProfile(){
-  const account=loadAccount();
-  if(!account) return;
+function closeEditProfile(){
 
-  const newName=prompt("Enter your new username:",account.username);
-  if(newName && newName.trim()){
-    account.username=newName.trim();
-    saveAccount(account);
-    renderAccount();
+  document.getElementById("editProfilePanel")
+    .classList.add("hidden");
+
+}
+
+async function saveEditedProfile(){
+
+  const user = window.firebaseAuth?.currentUser;
+
+  if(!user) return;
+
+  const username =
+    document.getElementById("editUsername").value.trim();
+
+  const bio =
+    document.getElementById("editBio").value.trim();
+
+  const status =
+    document.getElementById("editProfileStatus");
+
+  if(username.length < 3 || username.length > 20){
+    status.textContent = "Username must be 3–20 characters.";
+    return;
   }
-}
 
-function openAccountSettings(){
-  document.getElementById("accountDashboard").classList.add("hidden");
-  document.getElementById("accountSettings").classList.remove("hidden");
-}
-
-function showAccountRecent(){
-  document.getElementById("accountDashboard").classList.add("hidden");
-  document.getElementById("accountRecent").classList.remove("hidden");
-  renderRecent();
-}
-
-function backToAccount(){
-  document.getElementById("accountSettings").classList.add("hidden");
-  document.getElementById("accountRecent").classList.add("hidden");
-  document.getElementById("accountDashboard").classList.remove("hidden");
+  if(!/^[a-zA-Z0-9_ ]+$/.test(username)){
+    status.textContent = "Use letters, numbers and underscore only.";
+    return;
   }
 
-  function logoutLocalAccount(){
-  if(!confirm("Log out from this local profile? Your saved playlists and history will remain on this device.")) return;
+  if(bio.length > 120){
+    status.textContent = "Bio must be under 120 characters.";
+    return;
+  }
 
-  localStorage.removeItem(ACCOUNT_KEY);
-  renderAccount();
-  toast("Logged out from local profile.");
+  status.textContent = "Saving...";
+
+  try{
+
+    const profileRef = window.firestoreDoc(
+  window.firebaseDB,
+  "users",
+  user.uid
+);
+
+await window.firestoreSetDoc(profileRef, {
+  username: username,
+  bio: bio
+}, { merge: true });
+
+    document.getElementById("accountUsername")
+      .textContent = username;
+
+    document.getElementById("accountBio")
+      .textContent = bio;
+
+    status.textContent = "Profile updated successfully!";
+
+    closeEditProfile();
+
+  }catch(error){
+
+    console.error(error);
+    status.textContent = "Could not save: " + error.message;
+
+  }
+  }
+
+function updateAccountStats(){
+  // Old local account stats removed.
 }
+
+
 
 function initializeApp(){
+  loadTheme();
+  loadPlaybackSettings();
+  updateLanguageOptions();
   renderLibrary();
   renderHome();
   renderRecent();
@@ -1248,9 +2789,371 @@ function initializeApp(){
 }
 
 initializeApp();
-</script>
+  loadTrendingMusic();
+  let radioStations = [];
 
+async function loadRadioStations(){
+  const box = document.getElementById("radioStations");
+
+  try{
+    const url =
+      "https://de1.api.radio-browser.info/json/stations/search"+
+      "?countrycode=IN"+
+      "&hidebroken=true"+
+      "&is_https=true"+
+      "&order=votes"+
+      "&reverse=true"+
+      "&limit=10";
+
+    const response = await fetch(url);
+    if(!response.ok) throw new Error("Radio request failed");
+
+    radioStations = await response.json();
+
+    if(!radioStations.length){
+      box.textContent = "No radio stations available.";
+      return;
+    }
+
+    box.innerHTML = radioStations.map((station,index)=>`
+      <div class="track">
+        <div class="track-info">
+          <strong>${safeText(station.name)}</strong>
+          <small>${safeText(station.language || "Radio")}</small>
+        </div>
+        <button onclick="playRadioStation(${index})">▶</button>
+      </div>
+    `).join("");
+
+  }catch(error){
+    box.textContent = "Radio stations could not load. Try again later.";
+  }
+}
+
+  function playRadioStation(index){
+  const station = radioStations[index];
+
+  if(!station || !station.url_resolved) return;
+
+  audio.pause();
+
+  radioAudio.src = station.url_resolved;
+  radioAudio.load();
+
+    radioAudio.play().catch((error)=>{
+    toast(error.name + ": " + error.message);
+  });
+}
+
+loadRadioStations();
+  function openBadgeVault() {
+  document.getElementById("ultraBadgeRedemption")
+    .classList.add("hidden");
+
+  document.getElementById("badgeVaultScreen")
+    .classList.remove("hidden");
+
+  showBadgeTab("buy");
+}
+
+function closeBadgeVault() {
+  document.getElementById("badgeVaultScreen")
+    .classList.add("hidden");
+
+  document.getElementById("ultraBadgeRedemption")
+    .classList.remove("hidden");
+}
+
+function showBadgeTab(tab) {
+  document.getElementById("badgeBuySection")
+    .classList.toggle("hidden", tab !== "buy");
+
+  document.getElementById("badgeOwnedSection")
+    .classList.toggle("hidden", tab !== "owned");
+}
+</script>
+<script type="module">
+  import { initializeApp } from
+    "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+  import {
+  getAuth,
+  onAuthStateChanged,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut
+} from
+    "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+  import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCpy1nDfVacBw6xC7O0Gpd7jSnCfMq5Hmg",
+    authDomain: "musico-b4410.firebaseapp.com",
+    projectId: "musico-b4410",
+    storageBucket: "musico-b4410.firebasestorage.app",
+    messagingSenderId: "84417170795",
+    appId: "1:84417170795:web:291ab670c6a8a6574ad02e"
+  };
+
+  const app = initializeApp(firebaseConfig);
+
+  window.firebaseAuth = getAuth(app);
+  window.firebaseDB = getFirestore(app);
+  window.firestoreDoc = doc;
+window.firestoreGetDoc = getDoc;
+window.firestoreSetDoc = setDoc;
+  window.saveMUSICOProfile = async function() {
+  const user = window.firebaseAuth.currentUser;
+
+  if(!user) {
+    alert("Please login first.");
+    return;
+  }
+
+  const username = document
+    .getElementById("profileUsername").value.trim();
+
+  const ageValue = document
+    .getElementById("profileAge").value.trim();
+
+  const age = Number(ageValue);
+
+  if(username.length < 3 || username.length > 20) {
+    alert("Username must be 3 to 20 characters.");
+    return;
+  }
+
+  if(!/^[a-zA-Z0-9_ ]+$/.test(username)) {
+    alert("Username can contain letters, numbers and underscore only.");
+    return;
+  }
+
+  if(!ageValue || !Number.isInteger(age) || age < 1 || age > 120) {
+    alert("Please enter a valid age.");
+    return;
+  }
+
+  if(!selectedAvatar && !selectedPhotoURL) {
+    alert("Please select an avatar or profile picture.");
+    return;
+  }
+
+  const profile = {
+    username: username,
+    age: age
+  };
+
+  if(selectedGender) {
+    profile.gender = selectedGender;
+  }
+
+  if(selectedAvatar) {
+    profile.avatarId = selectedAvatar;
+  }
+
+  if(selectedPhotoURL && user.photoURL &&
+     selectedPhotoURL === user.photoURL) {
+    profile.photoURL = selectedPhotoURL;
+  }
+
+  try {
+    await setDoc(doc(window.firebaseDB, "users", user.uid), profile);
+
+    document.getElementById("profileStatus").textContent =
+      "Profile saved successfully!";
+
+    document.getElementById("profileSetupScreen").classList.add("hidden");
+
+document.getElementById("appShell").classList.remove("hidden");
+
+window.renderAccount?.();
+
+alert("Welcome to MUSICO!");
+
+  } catch(error) {
+    console.error(error);
+    alert("Profile save failed: " + error.message);
+  }
+};
+  onAuthStateChanged(window.firebaseAuth, async (user) => {
+  const authScreen = document.getElementById("authScreen");
+  const appShell = document.getElementById("appShell");
+  const profileScreen = document.getElementById("profileSetupScreen");
+  const message = document.getElementById("authMessage");
+
+  if(user) {
+    authScreen.classList.add("hidden");
+    appShell.classList.add("hidden");
+    profileScreen.classList.add("hidden");
+
+    try {
+      const profileRef = window.firestoreDoc(
+        window.firebaseDB,
+        "users",
+        user.uid
+      );
+
+      const profileSnapshot = await getDoc(profileRef);
+
+      if(profileSnapshot.exists()) {
+        profileScreen.classList.add("hidden");
+        appShell.classList.remove("hidden");
+
+        window.renderAccount?.();
+        await window.loadUltraWallet(user);
+
+      } else {
+        appShell.classList.add("hidden");
+        profileScreen.classList.remove("hidden");
+      }
+
+    } catch(error) {
+      console.error("Profile check error:", error);
+
+      document.getElementById("profileStatus").textContent =
+        "Could not check your profile. Please refresh and try again.";
+
+      profileScreen.classList.remove("hidden");
+    }
+
+  } else {
+    appShell.classList.add("hidden");
+    profileScreen.classList.add("hidden");
+    authScreen.classList.remove("hidden");
+
+    message.textContent =
+      "Please log in or create your account.";
+  }
+});
+  window.loadUltraWallet = async function(user) {
+  const API_URL =
+    "https://musico-rewards-api.noshiii611.workers.dev";
+
+  try {
+    const idToken = await user.getIdToken();
+
+    const response = await fetch(API_URL + "/wallet", {
+      method: "GET",
+      headers: {
+        "Authorization": "Bearer " + idToken
+      }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Wallet loading failed");
+    }
+
+    document.getElementById("ultraTicketBalance").textContent =
+      data.wallet.balance;
+
+    document.getElementById("ultraEarnedTickets").textContent =
+      data.wallet.earned;
+
+    document.getElementById("ultraRedeemedTickets").textContent =
+      data.wallet.redeemed;
+
+  } catch (error) {
+    console.error("Wallet error:", error);
+    console.log("Wallet could not be loaded:", error.message);
+  }
+};
+
+  window.signUpWithFirebase = async function(){
+    const email = document.getElementById("onlineEmail").value.trim();
+    const password = document.getElementById("onlinePassword").value;
+    const status = document.getElementById("onlineAccountStatus");
+
+    if(!email || !password){
+      status.textContent = "Enter your email and password.";
+      return;
+    }
+
+    if(password.length < 6){
+      status.textContent = "Password must be at least 6 characters.";
+      return;
+    }
+
+    status.textContent = "Creating account...";
+
+    try{
+      await createUserWithEmailAndPassword(
+        window.firebaseAuth,
+        email,
+        password
+      );
+
+      status.textContent = "Online account created successfully!";
+    }catch(error){
+      status.textContent = error.message;
+    }
+  };
+
+  window.loginWithFirebase = async function(){
+    const email = document.getElementById("onlineEmail").value.trim();
+    const password = document.getElementById("onlinePassword").value;
+    const status = document.getElementById("onlineAccountStatus");
+
+    if(!email || !password){
+      status.textContent = "Enter your email and password.";
+      return;
+    }
+
+    status.textContent = "Logging in...";
+
+    try{
+      await signInWithEmailAndPassword(
+        window.firebaseAuth,
+        email,
+        password
+      );
+
+      status.textContent = "Logged in successfully!";
+    }catch(error){
+      status.textContent = error.message;
+    }
+  };
+window.signInWithGoogle = async function(){
+
+  const status = document.getElementById("onlineAccountStatus");
+
+  status.textContent = "Connecting to Google...";
+
+  try {
+    const provider = new GoogleAuthProvider();
+
+    const result = await signInWithPopup(
+      window.firebaseAuth,
+      provider
+    );
+
+    status.textContent =
+      "Welcome " + result.user.displayName + "!";
+
+  } catch(error) {
+    status.textContent = error.code + ": " + error.message;
+  }
+};
+  window.logoutFromFirebase = async function(){
+  if(!confirm("Are you sure you want to log out?")) return;
+
+  try{
+    await signOut(window.firebaseAuth);
+    toast("Logged out successfully.");
+  }catch(error){
+    toast(error.message);
+  }
+};
+  console.log("MUSICO Firebase connected!");
+</script>
 </body>
 </html>
-
-  
